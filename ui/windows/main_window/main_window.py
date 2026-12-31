@@ -7,6 +7,8 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.setWindowFlags(Qt.WindowType.FramelessWindowHint)
+
         self.ui = UI_MainWindow()
         self.ui.setup_ui(self)
 
