@@ -5,7 +5,7 @@ from PySide6.QtWidgets import *
 from PySide6.QtSvgWidgets import QSvgWidget
 
 from ui.utils.path import ICONS_DIR
-from ui.widgets.py_push_button import HeaderButton
+from ui.widgets.py_push_button import PushButton
 
 class Header(QFrame):
     def __init__(self, parent):
@@ -67,9 +67,9 @@ class Header(QFrame):
         self.right_layout.setContentsMargins(0, 0, 0, 0)
         self.right_layout.setSpacing(0)
 
-        self.minimizeButton = HeaderButton(icon_path="minimize.svg")
-        self.maximizeButton = HeaderButton(icon_path="maximize.svg")
-        self.closeButton = HeaderButton(icon_path="close.svg", btn_hover="#FF5555", btn_pressed="#D93838")
+        self.minimizeButton = PushButton(icon_path="minimize.svg")
+        self.maximizeButton = PushButton(icon_path="maximize.svg")
+        self.closeButton = PushButton(icon_path="close.svg", btn_hover="#FF5555", btn_pressed="#D93838")
 
         self.right_layout.addWidget(self.minimizeButton)
         self.right_layout.addWidget(self.maximizeButton)

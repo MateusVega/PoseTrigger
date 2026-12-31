@@ -21,12 +21,11 @@ class UI_MainWindow(object):
         self.main_layout.setSpacing(0)
 
         self.header = Header(parent)
-        #self.body = Body()
+        self.body = Body()
         self.footer = Footer()
 
         self.main_layout.addWidget(self.header)
-        #self.main_layout.addWidget(self.body)
-        self.main_layout.addStretch()
+        self.main_layout.addWidget(self.body)
         self.main_layout.addWidget(self.footer)
         
         # --------------------------------------------------------------- #
