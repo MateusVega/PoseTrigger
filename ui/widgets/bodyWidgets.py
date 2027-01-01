@@ -5,6 +5,7 @@ from PySide6.QtWidgets import *
 from ui.utils.path import *
 from ui.widgets.py_push_button import PushButton
 from ui.widgets.SettingsWidgets import *
+from ui.windows.forms_windows import *
 
 class LeftMenu(QFrame):
     def __init__(self):
@@ -54,11 +55,10 @@ class SettingsPanel(QStackedWidget):
         self.settings_layout.setContentsMargins(10, 10, 10, 0)
         self.settings_layout.setSpacing(16)
 
+        # ------------------------- WIDGETS CONFIG ------------------------- #
         self.settings_title = QLabel("Settings")
-
         self.cam_source = DropDown([], "Camera Source", "Select a camera")
         self.pose_model = DropDown([], "Pose Model", "Select a Pose Model")
-
         self.enable_cam = CheckBox("Enable Camera")
         self.enable_detection = CheckBox("Enable Pose Detection")
         self.show_grid = CheckBox("Show Grid")
@@ -67,10 +67,9 @@ class SettingsPanel(QStackedWidget):
         self.show_body_points = CheckBox("Show Body Keypoints")
         self.show_body_lines = CheckBox("Show Skeleton Connections")
 
-
+        # ------------------------- ADD WIDGETS ------------------------- #
         self.settings_layout.addWidget(self.cam_source)
         self.settings_layout.addWidget(self.pose_model)
-
         self.settings_layout.addWidget(self.enable_cam)
         self.settings_layout.addWidget(self.enable_detection)
         self.settings_layout.addWidget(self.show_grid)
@@ -78,7 +77,6 @@ class SettingsPanel(QStackedWidget):
         self.settings_layout.addWidget(self.show_angles)
         self.settings_layout.addWidget(self.show_body_points)
         self.settings_layout.addWidget(self.show_body_lines)
-
         self.settings_layout.addStretch()
 
         self.addWidget(self.settings_page)
@@ -88,8 +86,12 @@ class SettingsPanel(QStackedWidget):
         self.sensors_layout = QVBoxLayout(self.sensors_page)
 
         self.sensors_title = QLabel("Sensors")
+
+        self.add_sensor_btn = QPushButton("Add Sensor")
+        self.add_sensor_btn.clicked.connect(self.open_sensor_win)
         
         self.sensors_layout.addWidget(self.sensors_title)
+        self.sensors_layout.addWidget(self.add_sensor_btn)
         self.sensors_layout.addStretch()
 
         self.addWidget(self.sensors_page)
@@ -100,10 +102,33 @@ class SettingsPanel(QStackedWidget):
 
         self.actions_title = QLabel("Actions")
 
+        self.add_action_btn = QPushButton("Add Action")
+        self.add_action_btn.clicked.connect(self.open_action_win)
+
         self.actions_layout.addWidget(self.actions_title)
+        self.actions_layout.addWidget(self.add_action_btn)
         self.actions_layout.addStretch()
 
         self.addWidget(self.actions_page)
+
+    def open_sensor_win(self):
+        form = AddSensorWindow(self)
+
+        if form.exec():
+            name = form.name_text_box.textbox.text()
+            type = form.sensor_type_dropdown.dropdown.currentText()
+
+            print(name, type)
+
+    def open_action_win(self):
+        form = AddActionWindow(self)
+
+        if form.exec():
+            name = form.name_text_box.textbox.text()
+            sensor = form.select_sensor.dropdown.currentText()
+            type = form.action_type_dropdown.dropdown.currentText()
+
+            print(name, sensor, type)
 
 class CameraPanel(QFrame):
     def __init__(self):

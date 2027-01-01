@@ -25,11 +25,13 @@ class TextBox(QFrame):
         # LABEL
         self.label = QLabel(self.label)
         self.frame_layout.addWidget(self.label)
+        self.error_label = QLabel()
 
         # TEXT BOX
         self.textbox = QLineEdit()
         self.textbox.setPlaceholderText(self.placeholder)
         self.frame_layout.addWidget(self.textbox)
+        self.frame_layout.addWidget(self.error_label)
 
         #self.textbox.textChanged.connect(lambda texto: print(texto))
         #self.textbox.returnPressed.connect(lambda: print("Enviado"))
@@ -66,6 +68,9 @@ class DropDown(QFrame):
         self.dropdown.setPlaceholderText(self.placeholder)
         self.dropdown.setCurrentIndex(-1)
         self.frame_layout.addWidget(self.dropdown)
+
+        self.error_label = QLabel()
+        self.frame_layout.addWidget(self.error_label)
 
         #self.dropdown.currentTextChanged.connect(lambda label: print(label))
 

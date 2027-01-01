@@ -7,7 +7,6 @@ from ui.utils.path import *
 class PushButton(QPushButton):
     def __init__(
             self,
-            name = "",
             width = 35,
             height = 30,
             icon_path = "",
