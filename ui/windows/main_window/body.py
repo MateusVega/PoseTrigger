@@ -3,6 +3,12 @@ from PySide6.QtWidgets import *
 
 from ui.widgets.bodyWidgets import *
 
+pages = {
+    "settings": 0,
+    "sensors": 1,
+    "actions" : 2
+}
+
 class Body(QFrame):
     def __init__(self):
         super().__init__()
@@ -36,6 +42,7 @@ class Body(QFrame):
         else: # Caso estiver FECHADO ou for de páginas diferentes, deixe ABERTO
             target_width = 250
             self.settings_panel.current_page = page
+            self.settings_panel.setCurrentIndex(pages[page])
 
         self.reset_selection()
 
